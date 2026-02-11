@@ -62,6 +62,7 @@ credentials.yaml
 secrets.yaml
 *_secrets.json
 api_keys.txt
+firmware/*/config.h
 
 # Arduino/PlatformIO
 .pio/
