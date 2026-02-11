@@ -70,6 +70,7 @@ api_keys.txt
 .piolibdeps/
 .clang_complete
 .gcc-flags.json
+src_backup/
 
 # Compiled Object files
 *.o
