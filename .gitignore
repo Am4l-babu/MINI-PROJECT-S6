@@ -124,6 +124,8 @@ log/
 tmp/
 temp/
 *.tmp
+tmpclaude-*
+nul
 
 # Data files
 data/collected/
