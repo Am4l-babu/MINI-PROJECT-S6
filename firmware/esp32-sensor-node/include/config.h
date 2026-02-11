@@ -48,6 +48,15 @@
 #define EC_SENSOR_PIN 32      // ADC1_CH4
 
 // ===========================
+// Actuator Pin Configuration (MVP - All-in-One)
+// ===========================
+#define PUMP_RELAY_PIN 25     // Water Pump Relay
+#define FAN_RELAY_PIN 26      // Ventilation Fan Relay
+#define LIGHT_RELAY_PIN 27    // Grow Light Relay
+#define VALVE_RELAY_PIN 14    // Solenoid Valve Relay
+#define LIGHT_PWM_PIN 33      // LED PWM for dimming
+
+// ===========================
 // Sensor Calibration
 // ===========================
 // Soil Moisture Calibration Values

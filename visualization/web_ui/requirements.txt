@@ -1,0 +1,21 @@
+# Flask Dashboard Requirements
+
+# Flask and extensions
+Flask==2.3.2
+Flask-SocketIO==5.3.4
+Flask-CORS==4.0.0
+Werkzeug==2.3.6
+
+# MQTT Client
+paho-mqtt==1.6.1
+
+# WebSocket support
+python-socketio==5.9.0
+python-engineio==4.5.1
+eventlet==0.33.3
+
+# Database
+sqlite3  # Built-in with Python
+
+# Utilities
+python-dotenv==1.0.0
