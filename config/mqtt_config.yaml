@@ -1,0 +1,36 @@
+broker:
+  host: localhost  # Change to your MQTT broker IP or hostname
+  port: 1883
+  username: null   # Set username if authentication is enabled
+  password: null   # Set password if authentication is enabled
+
+topics:
+  # Sensor data topics
+  temperature: sensors/temperature
+  humidity: sensors/humidity
+  soil_moisture: sensors/soil_moisture
+  light: sensors/light
+  ph: sensors/ph
+  ec: sensors/ec
+
+  # Aggregate sensor data
+  sensors_all: sensors/data
+
+  # Actuator topics
+  actuator_control: actuators/control
+  actuator_status: actuators/status
+
+  # Command topics
+  sensor_command: sensors/command
+
+# Quality of Service levels
+qos:
+  default: 1
+  sensor_data: 1
+  control_commands: 2
+
+# Connection settings
+connection:
+  keepalive: 60
+  reconnect_delay: 5
+  max_reconnect_attempts: 10

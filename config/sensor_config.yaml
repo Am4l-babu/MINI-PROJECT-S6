@@ -1,0 +1,92 @@
+sensors:
+  # Soil moisture sensor calibration
+  soil_moisture:
+    type: capacitive
+    dry_value: 850      # ADC value when completely dry
+    wet_value: 450      # ADC value when submerged in water
+    pin: 34
+
+  # pH sensor calibration
+  ph:
+    type: analog
+    offset: 0.0         # Calibration offset
+    slope: 3.5          # Voltage to pH conversion slope
+    pin: 35
+    buffer_solutions:   # Calibration points
+      - ph: 4.0
+        voltage: 2.5
+      - ph: 7.0
+        voltage: 2.0
+      - ph: 10.0
+        voltage: 1.5
+
+  # EC sensor calibration
+  ec:
+    type: analog
+    k_value: 1.0        # Cell constant
+    pin: 32
+    temperature_compensation: true
+    reference_temp: 25.0
+
+  # Temperature & Humidity
+  dht22:
+    type: DHT22
+    pin: 4
+    read_interval: 2000  # milliseconds
+
+  # Light sensor
+  bh1750:
+    type: I2C
+    address: 0x23
+    mode: CONTINUOUS_HIGH_RES_MODE
+    sda_pin: 21
+    scl_pin: 22
+
+# Environmental thresholds for automation
+thresholds:
+  temperature:
+    min: 18             # °C
+    optimal_min: 22
+    optimal_max: 28
+    max: 32
+
+  humidity:
+    min: 40             # %
+    optimal_min: 55
+    optimal_max: 75
+    max: 85
+
+  soil_moisture:
+    min: 30             # %
+    optimal_min: 45
+    optimal_max: 65
+    max: 80
+    critical_low: 35    # Trigger irrigation
+
+  ph:
+    min: 5.5
+    optimal_min: 6.0
+    optimal_max: 7.0
+    max: 7.5
+
+  ec:
+    min: 500            # μS/cm
+    optimal_min: 800
+    optimal_max: 1500
+    max: 2000
+
+  light:
+    min: 200            # lux
+    optimal: 500
+    max: 1000
+
+# Alert thresholds
+alerts:
+  critical:
+    temperature_low: 15
+    temperature_high: 35
+    soil_moisture_low: 25
+  warning:
+    temperature_low: 18
+    temperature_high: 32
+    soil_moisture_low: 35

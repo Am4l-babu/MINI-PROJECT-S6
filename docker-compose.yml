@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # Mosquitto MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: microfarming-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    restart: unless-stopped
+
+  # InfluxDB Database
+  influxdb:
+    image: influxdb:2.7
+    container_name: microfarming-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminpassword
+      - DOCKER_INFLUXDB_INIT_ORG=farming
+      - DOCKER_INFLUXDB_INIT_BUCKET=sensor_data
+      - DOCKER_INFLUXDB_INIT_RETENTION=90d
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    restart: unless-stopped
+
+  # Grafana Dashboard
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: microfarming-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./visualization/grafana:/etc/grafana/provisioning
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+  # Cloud API Service
+  cloud-api:
+    build:
+      context: ./cloud-layer
+      dockerfile: Dockerfile
+    container_name: microfarming-cloud-api
+    ports:
+      - "5000:5000"
+    environment:
+      - INFLUXDB_URL=http://influxdb:8086
+      - INFLUXDB_ORG=farming
+      - INFLUXDB_BUCKET=sensor_data
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+    depends_on:
+      - influxdb
+      - mosquitto
+    restart: unless-stopped
+    volumes:
+      - ./config:/app/config:ro
+
+  # Fog Layer (optional - typically runs on Raspberry Pi)
+  # fog-layer:
+  #   build:
+  #     context: ./fog-layer
+  #     dockerfile: Dockerfile
+  #   container_name: microfarming-fog
+  #   environment:
+  #     - MQTT_BROKER=mosquitto
+  #     - MQTT_PORT=1883
+  #   depends_on:
+  #     - mosquitto
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./config:/app/config:ro
+
+volumes:
+  mosquitto_data:
+  mosquitto_logs:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:
+
+networks:
+  default:
+    name: microfarming-network

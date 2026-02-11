@@ -1,0 +1,25 @@
+influxdb:
+  url: http://localhost:8086
+  token: your-influxdb-token-here  # Replace with actual token from InfluxDB setup
+  org: farming
+  bucket: sensor_data
+
+  # Write options
+  batch_size: 100
+  flush_interval: 1000  # milliseconds
+
+  # Retention policy (optional)
+  retention_days: 90
+
+# PostgreSQL (alternative database - optional)
+postgresql:
+  host: localhost
+  port: 5432
+  database: farming_db
+  username: postgres
+  password: your-password
+
+# SQLite (local cache on fog node)
+sqlite:
+  database_path: ./local_data.db
+  backup_interval: 3600  # seconds

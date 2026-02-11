@@ -1,0 +1,95 @@
+{
+  "dashboard": {
+    "title": "Micro-Farming Digital Twin",
+    "panels": [
+      {
+        "id": 1,
+        "type": "graph",
+        "title": "Temperature & Humidity",
+        "datasource": "InfluxDB",
+        "targets": [
+          {
+            "measurement": "environment",
+            "field": "temperature",
+            "alias": "Temperature (°C)"
+          },
+          {
+            "measurement": "environment",
+            "field": "humidity",
+            "alias": "Humidity (%)"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "type": "graph",
+        "title": "Soil Moisture",
+        "datasource": "InfluxDB",
+        "targets": [
+          {
+            "measurement": "environment",
+            "field": "soil_moisture",
+            "alias": "Soil Moisture (%)"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "type": "graph",
+        "title": "Light Intensity",
+        "datasource": "InfluxDB",
+        "targets": [
+          {
+            "measurement": "environment",
+            "field": "light",
+            "alias": "Light (lux)"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "type": "graph",
+        "title": "pH & EC",
+        "datasource": "InfluxDB",
+        "targets": [
+          {
+            "measurement": "environment",
+            "field": "ph",
+            "alias": "pH"
+          },
+          {
+            "measurement": "environment",
+            "field": "ec",
+            "alias": "EC (μS/cm)"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "type": "stat",
+        "title": "Current Temperature",
+        "datasource": "InfluxDB",
+        "targets": [
+          {
+            "measurement": "environment",
+            "field": "temperature"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "type": "gauge",
+        "title": "Plant Health Index",
+        "datasource": "InfluxDB",
+        "thresholds": {
+          "mode": "absolute",
+          "steps": [
+            { "value": 0, "color": "red" },
+            { "value": 50, "color": "yellow" },
+            { "value": 75, "color": "green" }
+          ]
+        }
+      }
+    ]
+  }
+}
