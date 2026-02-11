@@ -2,6 +2,21 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Status: MVP Ready](https://img.shields.io/badge/status-MVP%20Ready-brightgreen.svg)](https://github.com/Am4l-babu/S6-MINI-PROJECT)
+
+## 🚀 MVP Status - READY TO RUN!
+
+**The dashboard is live and working!** You can now:
+- ✅ View beautiful web dashboards (Admin + User interfaces)
+- ✅ Monitor sensor data in real-time
+- ✅ Calibrate sensors through admin panel
+- ✅ Control actuators (pump, fan, lights, valve)
+- ✅ View historical data charts
+- ✅ Run in demo mode without hardware
+
+**Quick Access**: http://localhost:5000 (after setup)
+- Admin: `admin` / `admin123`
+- User: `user` / `user123`
 
 ## 🌱 Project Overview
 
@@ -9,12 +24,35 @@ An intelligent Digital Twin system for micro-scale farming that integrates real-
 
 ### Key Features
 
-- **Real-time Monitoring**: Multi-sensor environmental data collection
-- **Predictive Growth Simulation**: AI-driven plant growth forecasting
-- **Resource Optimization**: Automated irrigation and climate control
-- **Multi-Layer Architecture**: Edge-Fog-Cloud computing paradigm
-- **3D Visualization**: Real-time digital twin synchronization
-- **Historical Analytics**: Time-series data analysis and insights
+- **Real-time Monitoring**: Multi-sensor environmental data collection (6 sensors)
+- **Beautiful Web Dashboard**: Modern responsive UI with Chart.js visualizations
+- **Sensor Calibration**: Admin panel for precise sensor calibration
+- **Actuator Control**: Manual control of pump, fan, lights, and valve
+- **Role-Based Access**: Admin and User dashboards with different permissions
+- **Real-time Updates**: WebSocket-based live data streaming
+- **Historical Analytics**: Time-series data visualization with multiple time ranges
+- **Alert System**: Automatic threshold-based notifications
+- **Demo Mode**: Run without hardware for testing and development
+
+## 📟 MVP Implementation Details
+
+### Current MVP Features (v1.0)
+- ✅ **Single ESP32 System**: All sensors + actuators on one ESP32 (simplified architecture)
+- ✅ **6 Environmental Sensors**: Temperature, Humidity, Light, Soil Moisture, pH, EC
+- ✅ **4 Actuators**: Water Pump, Ventilation Fan, LED Grow Lights, Solenoid Valve
+- ✅ **MQTT Communication**: Real-time data transmission
+- ✅ **Sensor Calibration**: EEPROM-based persistent calibration storage
+- ✅ **Beautiful Dashboards**: Admin (full control) + User (monitoring)
+- ✅ **SQLite Database**: Local data storage and historical tracking
+- ✅ **PlatformIO Integration**: Professional firmware development workflow
+
+### Future Enhancements (Post-MVP)
+- 🔄 Distributed ESP32 + ESP8266 architecture for scalability
+- 🔄 AI-based predictive growth modeling
+- 🔄 NVIDIA Omniverse digital twin visualization
+- 🔄 InfluxDB time-series database
+- 🔄 Grafana advanced analytics
+- 🔄 Automated control algorithms
 
 ## 🏗️ System Architecture
 
@@ -47,49 +85,65 @@ Visualization & Control Layer (Grafana + Web UI)
 
 ## 🔧 Hardware Requirements
 
-### Sensors
-- DHT22 / SHT31 (Temperature & Humidity)
-- BH1750 (Light Intensity)
-- Capacitive Soil Moisture Sensor
-- pH Sensor
-- EC (Electrical Conductivity) Sensor
+### MVP Hardware (Currently Implemented)
+
+#### Sensors (Connected to ESP32)
+- **DHT22** (Temperature & Humidity) - GPIO 15
+- **BH1750** (Light Intensity) - I2C (SDA: GPIO 21, SCL: GPIO 22)
+- **Capacitive Soil Moisture Sensor** - Analog GPIO 34
+- **pH Sensor** - Analog GPIO 35
+- **EC Sensor** (Electrical Conductivity) - Analog GPIO 32
+
+#### Microcontroller
+- **ESP32 DevKit** - Single board handling all sensors + actuators
+
+#### Actuators (Connected to ESP32 via Relay Modules)
+- **Water Pump** (12V DC) - GPIO 25
+- **Ventilation Fan** (12V DC) - GPIO 26
+- **LED Grow Lights** - GPIO 27 (On/Off) + GPIO 33 (PWM Dimming)
+- **Solenoid Valve** - GPIO 14
+
+#### Additional Components
+- 4-Channel Relay Module (5V)
+- 12V DC Power Supply
+- DC-DC Buck Converter (12V to 5V for ESP32)
+- Breadboard & Jumper Wires
+
+### Future Hardware Additions
+- Raspberry Pi 3B+ (Fog Node)
+- ESP8266 (Dedicated Actuator Controller)
+- ESP32-CAM (Computer Vision)
 - Water Level Sensor
-- Optional: Camera Module (Raspberry Pi Camera / ESP32-CAM)
-
-### Microcontrollers & Compute
-- ESP32 / ESP8266 (Edge Device)
-- Raspberry Pi 3B+ or higher (Fog Node)
-- Cloud Server / VM (AWS, Azure, or local server)
-
-### Actuators
-- Water Pump (12V DC)
-- Solenoid Valves
-- LED Grow Lights
-- Ventilation Fan
-- Relay Modules
+- Cloud Server / VM
 
 ## 💻 Software Stack
 
-### Edge Layer
+### Edge Layer (ESP32)
 - **Language**: C/C++
-- **IDE**: Arduino IDE / PlatformIO
-- **Protocol**: MQTT
+- **IDE**: PlatformIO (VS Code Extension)
+- **Protocol**: MQTT (paho-mqtt)
+- **Libraries**: DHT, BH1750, EEPROM, WiFi, PubSubClient
 
-### Fog Layer
+### Backend/Web Dashboard
+- **Framework**: Flask + Flask-SocketIO
 - **Language**: Python 3.8+
-- **Framework**: Flask/FastAPI
-- **Database**: SQLite (local cache)
+- **Database**: SQLite (local storage)
+- **Real-time Communication**: WebSocket (Socket.IO)
+- **MQTT Client**: paho-mqtt
 
-### Cloud Layer
-- **Database**: InfluxDB (time-series)
-- **Message Broker**: Mosquitto MQTT
+### Frontend
+- **HTML5 + CSS3**: Modern responsive design
+- **JavaScript**: Vanilla JS with Chart.js
+- **Charting**: Chart.js (real-time graphs)
+- **Icons**: Font Awesome 6
+- **Fonts**: Google Fonts (Inter)
+
+### Future Stack Components
+- **Cloud Database**: InfluxDB (time-series)
+- **Message Broker**: Mosquitto MQTT (separate server)
 - **Visualization**: Grafana
-- **Backend**: Python (NumPy, Pandas, Scikit-learn)
-
-### Digital Twin
-- **3D Modeling**: Blender
-- **Simulation**: NVIDIA Omniverse
-- **Scripting**: Python USD API
+- **ML/Analytics**: NumPy, Pandas, Scikit-learn
+- **Digital Twin**: NVIDIA Omniverse + Blender
 
 ## 📦 Installation
 
@@ -141,30 +195,59 @@ cd scripts
 
 ## 🚀 Quick Start
 
-### 1. Start MQTT Broker
+### Option 1: Run Dashboard Only (Demo Mode - No Hardware Needed)
 
 ```bash
-mosquitto -c config/mosquitto.conf
+# 1. Navigate to dashboard directory
+cd visualization/web_ui
+
+# 2. Install Python dependencies
+pip install Flask Flask-SocketIO Flask-CORS paho-mqtt python-socketio python-engineio eventlet Werkzeug python-dotenv
+
+# 3. Start the dashboard server
+python app.py
+
+# 4. Open browser and visit
+# http://localhost:5000
 ```
 
-### 2. Launch Fog Layer
+**Login Credentials:**
+- Admin: `admin` / `admin123` (Full control + calibration)
+- User: `user` / `user123` (Monitoring only)
+
+### Option 2: Full System with ESP32 Hardware
+
+#### Step 1: Flash ESP32 Firmware (PlatformIO)
 
 ```bash
-cd fog-layer
-python main.py
+cd firmware/esp32-sensor-node
+
+# 1. Edit WiFi credentials in include/config.h
+# 2. Upload firmware
+pio run --target upload
 ```
 
-### 3. Start Cloud Services
+#### Step 2: Start MQTT Broker
 
 ```bash
-cd cloud-layer
+# Install Mosquitto (Windows)
+# Download from: https://mosquitto.org/download/
+# Or use: choco install mosquitto
+
+# Start broker
+mosquitto -v
+```
+
+#### Step 3: Launch Dashboard
+
+```bash
+cd visualization/web_ui
 python app.py
 ```
 
-### 4. Access Visualization
-
-- **Grafana Dashboard**: http://localhost:3000
+#### Step 4: Access Dashboard
 - **Web UI**: http://localhost:5000
+- Login with admin credentials for full control
 
 ## 📁 Project Structure
 

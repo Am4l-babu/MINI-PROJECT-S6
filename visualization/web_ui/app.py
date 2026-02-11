@@ -153,12 +153,12 @@ def admin_required(f):
 def on_connect(client, userdata, flags, rc):
     """MQTT connection callback"""
     if rc == 0:
-        print("✓ Connected to MQTT Broker")
+        print("[OK] Connected to MQTT Broker")
         client.subscribe("sensors/data")
         client.subscribe("sensors/status")
         client.subscribe("sensors/calibration")
     else:
-        print(f"✗ Failed to connect, return code {rc}")
+        print(f"[ERROR] Failed to connect, return code {rc}")
 
 def on_message(client, userdata, msg):
     """MQTT message callback"""
@@ -255,9 +255,10 @@ def setup_mqtt():
     try:
         mqtt_client.connect(MQTT_BROKER, MQTT_PORT, 60)
         mqtt_client.loop_start()
-        print("✓ MQTT Client started")
+        print("[OK] MQTT Client started")
     except Exception as e:
-        print(f"✗ MQTT Connection failed: {e}")
+        print(f"[ERROR] MQTT Connection failed: {e}")
+        print("[INFO] Dashboard will run in demo mode without live sensor data")
 
 #===============================================================================
 # Routes - Authentication
@@ -507,23 +508,24 @@ def handle_data_request():
 #===============================================================================
 
 if __name__ == '__main__':
-    print("╔════════════════════════════════════════╗")
-    print("║  Smart Farming Dashboard Server       ║")
-    print("╚════════════════════════════════════════╝\n")
+    print("=" * 45)
+    print("  Smart Farming Dashboard Server")
+    print("=" * 45)
 
     # Initialize database
     init_db()
-    print("✓ Database initialized")
+    print("[OK] Database initialized")
 
     # Setup MQTT
     setup_mqtt()
 
     # Default credentials
-    print("\n📋 Default Login Credentials:")
+    print("\nDefault Login Credentials:")
     print("   Admin: admin / admin123")
     print("   User:  user / user123")
-    print("\n🌐 Starting Flask server...")
-    print("   Dashboard: http://localhost:5000\n")
+    print("\nStarting Flask server...")
+    print("   Dashboard: http://localhost:5000")
+    print("=" * 45)
 
     # Run Flask app with SocketIO
-    socketio.run(app, host='0.0.0.0', port=5000, debug=True)
+    socketio.run(app, host='0.0.0.0', port=5000, debug=True, allow_unsafe_werkzeug=True)
