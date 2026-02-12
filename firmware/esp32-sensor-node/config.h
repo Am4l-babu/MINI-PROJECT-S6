@@ -1,12 +1,12 @@
 // WiFi Configuration
-#define WIFI_SSID "your_wifi_ssid"
-#define WIFI_PASSWORD "your_wifi_password"
+#define WIFI_SSID "Keralavision@1994"
+#define WIFI_PASSWORD "babu7362"
 
 // MQTT Configuration
 #define MQTT_BROKER "192.168.1.100"  // Replace with your MQTT broker IP
 #define MQTT_PORT 1883
-#define MQTT_USER "your_mqtt_username"
-#define MQTT_PASSWORD "your_mqtt_password"
+#define MQTT_USER ""  // Leave empty if no authentication
+#define MQTT_PASSWORD ""  // Leave empty if no authentication
 
 // MQTT Topics
 #define MQTT_TOPIC_SENSORS "sensors/data"

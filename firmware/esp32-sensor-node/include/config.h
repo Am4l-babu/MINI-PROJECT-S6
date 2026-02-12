@@ -10,13 +10,13 @@
 // ===========================
 // WiFi Configuration
 // ===========================
-#define WIFI_SSID "your_wifi_ssid"
-#define WIFI_PASSWORD "your_wifi_password"
+#define WIFI_SSID "Keralavision@1994"
+#define WIFI_PASSWORD "babu7362"
 
 // ===========================
 // MQTT Configuration
 // ===========================
-#define MQTT_BROKER "192.168.1.100"  // IP address of your MQTT broker
+#define MQTT_BROKER "192.168.1.5"  // IP address of your MQTT broker
 #define MQTT_PORT 1883
 #define MQTT_USER ""                 // Leave empty if no authentication
 #define MQTT_PASSWORD ""
@@ -34,9 +34,9 @@
 // ===========================
 // Sensor Pin Configuration
 // ===========================
-// DHT22 Temperature & Humidity
+// DHT11 Temperature & Humidity (Range: 20-90% RH, 0-50°C)
 #define DHT_PIN 4
-#define DHT_TYPE DHT22
+#define DHT_TYPE DHT11
 
 // BH1750 Light Sensor (I2C)
 #define I2C_SDA 21

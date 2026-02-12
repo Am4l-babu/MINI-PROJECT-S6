@@ -8,6 +8,18 @@ Features:
 - WebSocket support for live updates
 """
 
+import importlib.util
+import pkgutil
+
+if not hasattr(pkgutil, "get_loader"):
+    def _get_loader(fullname):
+        try:
+            spec = importlib.util.find_spec(fullname)
+        except (ValueError, ImportError):
+            return None
+        return spec.loader if spec else None
+    pkgutil.get_loader = _get_loader
+
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, flash
 from flask_socketio import SocketIO, emit
 from flask_cors import CORS
@@ -23,10 +35,11 @@ import time
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'your-secret-key-change-this-in-production'
 CORS(app)
-socketio = SocketIO(app, cors_allowed_origins="*")
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
+SOCKETIO_ENABLED = False
 
 # MQTT Configuration
-MQTT_BROKER = "localhost"
+MQTT_BROKER = "192.168.1.5"
 MQTT_PORT = 1883
 MQTT_USER = ""
 MQTT_PASSWORD = ""
@@ -37,6 +50,15 @@ DATABASE = 'farm_dashboard.db'
 # Global variables
 latest_sensor_data = {}
 mqtt_client = None
+
+def safe_emit(event, data):
+    """Emit Socket.IO event without crashing on backend incompatibilities."""
+    if not SOCKETIO_ENABLED:
+        return
+    try:
+        socketio.emit(event, data)
+    except Exception as exc:
+        print(f"[WARN] Socket.IO emit failed: {exc}")
 
 #===============================================================================
 # Database Functions
@@ -192,18 +214,18 @@ def on_message(client, userdata, msg):
             latest_sensor_data = payload
 
             # Broadcast to connected clients via WebSocket
-            socketio.emit('sensor_update', payload)
+            safe_emit('sensor_update', payload)
 
             # Check for alerts
             check_alerts(payload)
 
         elif msg.topic == "sensors/calibration":
             # Broadcast calibration data
-            socketio.emit('calibration_update', payload)
+            safe_emit('calibration_update', payload)
 
         elif msg.topic == "sensors/status":
             # Broadcast device status
-            socketio.emit('status_update', payload)
+            safe_emit('status_update', payload)
 
     except Exception as e:
         print(f"Error processing message: {e}")
@@ -239,7 +261,7 @@ def check_alerts(data):
         conn.close()
 
         # Broadcast alerts
-        socketio.emit('new_alerts', {'alerts': [{'type': a[0], 'message': a[1], 'severity': a[2]} for a in alerts]})
+        safe_emit('new_alerts', {'alerts': [{'type': a[0], 'message': a[1], 'severity': a[2]} for a in alerts]})
 
 def setup_mqtt():
     """Initialize MQTT client"""
@@ -488,10 +510,10 @@ def resolve_alert(alert_id):
 #===============================================================================
 
 @socketio.on('connect')
-def handle_connect():
+def handle_connect(auth=None):
     """Handle WebSocket connection"""
     print(f'Client connected: {request.sid}')
-    emit('connected', {'data': 'Connected to server'})
+    # Avoid emitting on connect to prevent compatibility errors.
 
 @socketio.on('disconnect')
 def handle_disconnect():
@@ -527,5 +549,5 @@ if __name__ == '__main__':
     print("   Dashboard: http://localhost:5000")
     print("=" * 45)
 
-    # Run Flask app with SocketIO
-    socketio.run(app, host='0.0.0.0', port=5000, debug=True, allow_unsafe_werkzeug=True)
+    # Run Flask app without Socket.IO to avoid engine incompatibilities
+    app.run(host='0.0.0.0', port=5000, debug=False)

@@ -388,8 +388,8 @@
 
 {% block extra_js %}
 <script>
-    // Socket.IO Connection
-    const socket = io();
+    // Socket.IO disabled (polling only)
+    const socket = { on: () => {}, emit: () => {} };
 
     let mainChart;
     let currentTimeRange = 1;
@@ -572,6 +572,20 @@
         }
     }
 
+    // Load latest data (polling fallback)
+    async function loadLatestData() {
+        try {
+            const response = await fetch('/api/sensor/latest');
+            const data = await response.json();
+            if (!data || Object.keys(data).length === 0) {
+                return;
+            }
+            updateSensorCards(data);
+        } catch (error) {
+            console.error('Error loading latest data:', error);
+        }
+    }
+
     // Socket.IO Events
     socket.on('connect', () => {
         console.log('✓ Connected to server');
@@ -595,11 +609,17 @@
 
         // Request latest data
         socket.emit('request_data');
+        loadLatestData();
 
         // Refresh historical data every 30 seconds
         setInterval(() => {
             loadHistoricalData();
         }, 30000);
+
+        // Refresh latest data every 5 seconds
+        setInterval(() => {
+            loadLatestData();
+        }, 5000);
 
         // Refresh alerts every 60 seconds
         setInterval(() => {

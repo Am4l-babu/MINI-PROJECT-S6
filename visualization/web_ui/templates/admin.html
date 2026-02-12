@@ -564,7 +564,7 @@
 
 {% block extra_js %}
 <script>
-    const socket = io();
+    const socket = { on: () => {}, emit: () => {} };
 
     let calibrationActive = false;
     let currentSensor = null;
